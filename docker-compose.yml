@@ -1,0 +1,25 @@
+# Optional local PostgreSQL service for testing the documented SQLite -> PostgreSQL swap path.
+# Start with: docker compose --profile postgres up -d
+# API containerization is intentionally deferred beyond this initial 70% scaffold.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    container_name: task-workflow-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-task_workflow}
+      POSTGRES_USER: ${POSTGRES_USER:-task_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_only}
+    ports:
+      - "5432:5432"
+    volumes:
+      - task_workflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-task_user} -d ${POSTGRES_DB:-task_workflow}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  task_workflow_pgdata:

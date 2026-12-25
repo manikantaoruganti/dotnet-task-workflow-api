@@ -1,0 +1,35 @@
+# .NET build artifacts
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+.idea/
+
+# Local SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# Test artifacts
+TestResults/
+coverage/
+
+# Environment & secrets
+.env
+.env.local
+appsettings.Local.json
+
+# Node / web-preview
+node_modules/
+web-preview/node_modules/
+web-preview/dist/
+web-preview/.vite/
+
+# OS files
+.DS_Store
+Thumbs.db
